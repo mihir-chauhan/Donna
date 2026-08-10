@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AJAP Local Test — Software Engineer Intern Application</title>
+<style>
+  body { font-family: -apple-system, system-ui, sans-serif; max-width: 640px;
+         margin: 40px auto; padding: 0 20px; color: #1a1a1a; }
+  h1 { font-size: 22px; }
+  label { display: block; margin: 16px 0 4px; font-weight: 600; font-size: 14px; }
+  input, textarea, select { width: 100%; padding: 8px; font-size: 15px;
+         border: 1px solid #bbb; border-radius: 6px; box-sizing: border-box; }
+  textarea { min-height: 80px; }
+  button { margin-top: 24px; padding: 12px 28px; font-size: 16px; border: 0;
+           border-radius: 8px; background: #2563eb; color: #fff; cursor: pointer; }
+  .req::after { content: " *"; color: #dc2626; }
+  fieldset { border: 0; padding: 0; margin: 8px 0; }
+  .radio { display: inline-block; width: auto; margin-right: 6px; }
+  .radlabel { display: inline; font-weight: 400; margin-right: 20px; }
+</style>
+</head>
+<body>
+  <h1>Acme Robotics — Software Engineer Intern (Summer 2027)</h1>
+  <p>Apply below. Fields marked * are required.</p>
+  <form method="POST" action="/submit">
+    <label class="req">Full name</label>
+    <input name="full_name" required>
+
+    <label class="req">Email</label>
+    <input name="email" type="email" required>
+
+    <label>Phone</label>
+    <input name="phone">
+
+    <label class="req">School</label>
+    <input name="school" required>
+
+    <label>Expected graduation date</label>
+    <input name="grad_date" placeholder="e.g. May 2027">
+
+    <label class="req">Are you authorized to work in the United States?</label>
+    <fieldset>
+      <input class="radio" type="radio" name="work_auth" value="Yes" id="wa_y" required>
+      <label class="radlabel" for="wa_y">Yes</label>
+      <input class="radio" type="radio" name="work_auth" value="No" id="wa_n">
+      <label class="radlabel" for="wa_n">No</label>
+    </fieldset>
+
+    <label>Will you now or in the future require visa sponsorship?</label>
+    <select name="sponsorship">
+      <option value="">Select…</option>
+      <option>No</option>
+      <option>Yes</option>
+    </select>
+
+    <label class="req">Why do you want to work at Acme Robotics?</label>
+    <textarea name="why" required></textarea>
+
+    <button type="submit">Submit application</button>
+  </form>
+</body>
+</html>

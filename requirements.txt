@@ -1,0 +1,15 @@
+anthropic>=0.116.0
+openai>=1.0
+requests>=2.31.0
+pyautogui>=0.9.54
+mss>=9.0.0
+pillow>=10.0.0
+pypdf>=4.0.0
+cryptography>=42           # Donna: export/import (.donna files)
+claude-agent-sdk>=0.2.161
+playwright>=1.50
+pyobjc-framework-ApplicationServices>=10.0; sys_platform == "darwin"  # Donna: Find My location (Accessibility API)
+numpy>=1.26                     # Donna: FaceTime calls (audio)
+sounddevice>=0.5                # Donna: FaceTime calls (playback into BlackHole)
+kokoro-onnx>=0.4                # Donna: FaceTime calls (voice); pulls onnxruntime for Silero VAD too
+pytest>=8                  # tests (python -m pytest -q)

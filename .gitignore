@@ -1,0 +1,78 @@
+# Local runtime data: databases, people, config, secrets, tokens (personal)
+data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# The job applier's personal files (resume, profile, ledger); keep the README
+asset/*
+!asset/README.md
+
+# Local secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv
+venv/
+.pytest_cache/
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
+
+# Agent tooling scaffolding (not part of the app)
+.agents/
+.claude/
+.codex/
+.cursor/
+AGENTS.md
+CLAUDE.md
+.beads/
+.beads-credential-key
+.dolt/
+*.gate.lock*
+
+# Written by AJAP at startup: the port the extension should call
+extension/bridge_port.json
+
+# Written by a bakeoff run: the fake applicant's resume
+bakeoff/assets/
+
+# Eval runs: results are local (they can hold real data)
+evals/hillclimb/**/traces/
+evals/hillclimb/**/report.html
+evals/hillclimb/**/trajectory/
+evals/hillclimb/**/progress.txt
+evals/hillclimb/*/baseline/
+evals/hillclimb/*/v[0-9]*/
+evals/hillclimb/*/_state.json
+evals/hillclimb/*/narrative.md
+bakeoff/results*
+bakeoff/fillbench/results*
+
+# JobFinder: your own saved searches (copy link.example.txt)
+JobFinder/link.txt
+
+# bakeoff bench run artifacts (websocket-client install, Chrome profiles)
+bakeoff/lib/
+bakeoff/chrome/
+bakeoff/runs/
+
+# Credentials and exports that must never be committed
+*.pem
+*.key
+*.p12
+*.mobileprovision
+*credentials*.json
+*token*.json
+cookies*.json
+*.donna
+exports/
+secrets/
