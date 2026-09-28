@@ -1,0 +1,7 @@
+#!/bin/sh
+# Blocks commits that would carry secrets (scripts/precommit_check.py).
+# Enabled per clone with: git config core.hooksPath .githooks
+root="$(git rev-parse --show-toplevel)"
+py="$root/.venv/bin/python"
+[ -x "$py" ] || py="$(command -v python3)"
+exec "$py" "$root/scripts/precommit_check.py"
