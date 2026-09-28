@@ -1,0 +1,27 @@
+/* The hard flavor: widgets drawn on canvas or with no accessible name. */
+.hd-q { font-weight: 600; margin-bottom: 6px; }
+.hd-map { border: 1px solid #b9c0cc; border-radius: 6px; cursor: pointer; display: block; }
+.hd-icons { display: flex; gap: 14px; }
+.hd-icon { width: 58px; height: 46px; border: 1px solid #b9c0cc; border-radius: 8px;
+           background: #fff; cursor: pointer; display: flex; align-items: center;
+           justify-content: center; }
+.hd-icon.on { background: #dbe9ff; border-color: #1f6feb; box-shadow: 0 0 0 2px #1f6feb inset; }
+.hd-slider { position: relative; width: 480px; height: 28px; user-select: none; }
+.hd-track { position: absolute; left: 0; right: 0; top: 12px; height: 4px; background: #d6dae1;
+            border-radius: 2px; }
+.hd-fill { position: absolute; left: 0; top: 12px; height: 4px; background: #1f6feb;
+           border-radius: 2px; width: 0; }
+.hd-thumb { position: absolute; top: 3px; width: 22px; height: 22px; margin-left: -11px;
+            border-radius: 50%; background: #fff; border: 2px solid #1f6feb; cursor: grab; left: 0; }
+.hd-readout { font-size: 14px; color: #394152; margin-top: 4px; }
+.hd-row { display: flex; align-items: center; gap: 10px; }
+.hd-short { width: 160px !important; }
+.hd-sig { border: 1px dashed #8a93a3; border-radius: 6px; background: #fcfcfd; cursor: crosshair;
+          display: block; }
+.hd-toggle-row { display: flex; align-items: center; gap: 10px; }
+.hd-toggle { width: 44px; height: 24px; border-radius: 12px; background: #c3c9d3; position: relative;
+             cursor: pointer; }
+.hd-toggle::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px;
+                    border-radius: 50%; background: #fff; transition: left .1s; }
+.hd-toggle.on { background: #1f6feb; }
+.hd-toggle.on::after { left: 23px; }

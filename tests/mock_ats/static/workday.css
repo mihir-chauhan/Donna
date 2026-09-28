@@ -1,0 +1,79 @@
+/* Workday-ish look for the mock's workday flavor. */
+main { max-width: 860px; }
+.wd-header { background: #0b3b66; color: #fff; padding: 14px 20px; border-radius: 8px;
+             font-size: 17px; margin-bottom: 16px; }
+.wd-apply-bar { margin: 8px 0 14px; }
+.wd-modal { position: fixed; inset: 0; background: rgba(10, 20, 40, .45); z-index: 50;
+            display: flex; align-items: center; justify-content: center; }
+.wd-modal[hidden] { display: none !important; }
+.wd-modal-box { background: #fff; border-radius: 10px; padding: 24px 28px; width: 380px;
+                display: flex; flex-direction: column; gap: 12px; }
+.wd-modal-box h2 { margin: 0 0 6px; }
+.wd-progress { display: flex; gap: 6px; list-style: none; padding: 0; margin: 0 0 18px; }
+.wd-progress li { flex: 1; font-size: 13px; color: #6b7280; text-align: center;
+                  border-top: 4px solid #d6dae1; padding-top: 6px; }
+.wd-progress li.active { color: #0b3b66; font-weight: 700; border-top-color: #0875e1; }
+.wd-progress li.done { border-top-color: #0875e1; }
+.wd-dot { display: none; }
+.wd-banner { background: #fdecea; border: 1px solid #e4a4a0; color: #8a1c1c;
+             border-radius: 6px; padding: 10px 14px; margin-bottom: 14px; }
+.wd-banner ul { margin: 6px 0 0; padding-left: 20px; }
+form[data-custom=workday] { padding: 24px 28px; }
+.wd-step-title { font-size: 22px; margin: 0 0 12px; }
+.wd-sub { font-size: 16px; margin: 22px 0 6px; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px; }
+.wd-note { color: #5b6475; font-size: 13px; }
+.wd-field { margin: 12px 0; position: relative; max-width: 420px; }
+.wd-label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+.wd-req { color: #c62828; text-decoration: none; border: 0; margin-left: 2px; }
+.wd-input { box-sizing: border-box; width: 100%; padding: 8px 10px; font: inherit;
+            border: 1px solid #a3aab5; border-radius: 4px; background: #fff; }
+.wd-select { display: flex; justify-content: space-between; align-items: center; width: 100%;
+             padding: 8px 10px; font: inherit; border: 1px solid #a3aab5; border-radius: 4px;
+             background: #fff; cursor: pointer; text-align: left; color: #6b7280; }
+.wd-select.wd-has-value { color: #1d2330; }
+.wd-popup { position: absolute; z-index: 60; background: #fff; border: 1px solid #a3aab5;
+            border-radius: 4px; box-shadow: 0 8px 24px rgba(0,0,0,.18); list-style: none;
+            margin: 0; padding: 4px 0; max-height: 260px; overflow-y: auto;
+            font: 14px/1.4 -apple-system, "Segoe UI", system-ui, sans-serif; }
+.wd-popup li, .wd-opt, .wd-back { padding: 7px 12px; cursor: pointer; }
+.wd-popup li:hover, .wd-popup li.wd-active, .wd-opt:hover, .wd-back:hover { background: #e8f1fc; }
+.wd-popup li[aria-selected=true] { font-weight: 600; }
+.wd-opt { display: flex; align-items: center; gap: 8px; justify-content: space-between; }
+.wd-opt input { margin: 0; }
+.wd-opt span:first-of-type { flex: 1; }
+.wd-back { color: #0875e1; border-bottom: 1px solid #eef0f3; }
+.wd-empty { padding: 8px 12px; color: #6b7280; font-style: italic; }
+.wd-chev { color: #6b7280; font-size: 18px; }
+.wd-prompt { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; border: 1px solid #a3aab5;
+             border-radius: 4px; padding: 4px 8px; background: #fff; }
+.wd-prompt .wd-search { border: 0; flex: 1; min-width: 120px; padding: 5px 2px; }
+.wd-prompt .wd-search:focus { outline: none; }
+.wd-prompt-icon { color: #6b7280; cursor: pointer; }
+.wd-pills { display: contents; }
+.wd-pill { display: inline-flex; align-items: center; gap: 4px; background: #e8f1fc;
+           border: 1px solid #b6d3f5; border-radius: 12px; padding: 2px 4px 2px 10px; font-size: 13px; }
+.wd-pill-x { border: 0; background: transparent; cursor: pointer; font-size: 15px; line-height: 1; }
+.wd-date { display: inline-flex; align-items: center; gap: 2px; border: 1px solid #a3aab5;
+           border-radius: 4px; padding: 4px 8px; background: #fff; cursor: text; }
+.wd-seg { border: 0; font: inherit; text-align: center; padding: 4px 0; background: transparent; }
+.wd-seg:focus { outline: none; background: #e8f1fc; }
+.wd-seg-2 { width: 2.6em; } .wd-seg-4 { width: 3.6em; }
+.wd-slash { color: #6b7280; }
+.wd-cal { margin-left: 8px; }
+.wd-radio, .wd-check { display: block; margin: 4px 0; font-weight: 400; }
+.wd-btn { padding: 8px 16px; border-radius: 4px; border: 1px solid #a3aab5; background: #fff;
+          font: inherit; cursor: pointer; }
+.wd-primary { background: #0875e1; border-color: #0875e1; color: #fff; }
+.wd-footer { display: flex; justify-content: flex-end; gap: 10px; margin-top: 26px;
+             border-top: 1px solid #e5e7eb; padding-top: 14px; }
+.wd-drop { border: 2px dashed #a3aab5; border-radius: 6px; padding: 16px; text-align: center; }
+.wd-drop p { margin: 2px 0; color: #6b7280; }
+.wd-file-input { display: none; }
+.wd-file-name { margin-top: 8px; color: #1b6e2a; font-size: 13px; }
+.wd-error { color: #c62828; font-size: 13px; margin-top: 4px; }
+.wd-invalid .wd-input, .wd-invalid .wd-select, .wd-invalid .wd-prompt, .wd-invalid .wd-date,
+.wd-invalid .wd-drop { border-color: #c62828 !important; }
+.wd-entry { border: 1px solid #e5e7eb; border-radius: 6px; padding: 8px 14px; margin: 8px 0; }
+.wd-entry-title { display: flex; justify-content: space-between; align-items: center; margin: 4px 0; }
+.wd-delete { padding: 3px 10px; font-size: 13px; }
+.wd-hint { color: #8a1c1c; font-size: 13px; }

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JobFinder</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">JobFinder</div>
+  <div class="stats" id="stats"></div>
+  <div class="actions">
+    <a class="btn ghost" id="exportLink" href="/api/export.csv">Export CSV</a>
+    <button class="btn ghost" id="addBtn">Add job</button>
+    <button class="btn" id="refreshBtn">Refresh sources</button>
+  </div>
+</header>
+
+<section class="filters">
+  <input type="search" id="q" placeholder="Search title, company, location, description…" autocomplete="off">
+  <select id="applied">
+    <option value="">Applied: any</option>
+    <option value="0">Not applied</option>
+    <option value="1">Applied</option>
+  </select>
+  <select id="status"><option value="">Status: any</option></select>
+  <select id="source"><option value="">Source: any</option></select>
+  <select id="remote"><option value="">Work type: any</option></select>
+  <input type="text" id="company" placeholder="Company" autocomplete="off">
+  <input type="text" id="location" placeholder="Location" autocomplete="off">
+  <select id="active">
+    <option value="1">Active only</option>
+    <option value="">Include closed</option>
+  </select>
+  <select id="sort">
+    <option value="first_seen">Newest found</option>
+    <option value="posted_at">Date posted</option>
+    <option value="company">Company</option>
+    <option value="title">Title</option>
+    <option value="status">Status</option>
+  </select>
+  <button class="btn ghost" id="clearBtn">Clear</button>
+</section>
+
+<div id="banner" class="banner hidden"></div>
+
+<main>
+  <table id="jobs">
+    <thead>
+      <tr>
+        <th class="col-applied">Applied</th>
+        <th>Role</th>
+        <th>Company</th>
+        <th>Location</th>
+        <th>Source</th>
+        <th>Posted</th>
+        <th>Status</th>
+        <th>Notes</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div id="empty" class="empty hidden"></div>
+  <div class="pager">
+    <button class="btn ghost" id="prevBtn">Previous</button>
+    <span id="pageInfo"></span>
+    <button class="btn ghost" id="nextBtn">Next</button>
+  </div>
+</main>
+
+<dialog id="addDialog">
+  <form method="dialog" id="addForm">
+    <h2>Add a job</h2>
+    <label>Title <input name="title" required></label>
+    <label>Company <input name="company"></label>
+    <label>Location <input name="location"></label>
+    <label>URL <input name="url" type="url"></label>
+    <label>Source <input name="source" placeholder="manual"></label>
+    <label>Notes <textarea name="notes" rows="2"></textarea></label>
+    <label class="check"><input type="checkbox" name="applied"> Already applied</label>
+    <menu>
+      <button class="btn ghost" value="cancel" formnovalidate>Cancel</button>
+      <button class="btn" id="addSubmit" value="save">Save</button>
+    </menu>
+  </form>
+</dialog>
+
+<script src="/app.js"></script>
+</body>
+</html>
