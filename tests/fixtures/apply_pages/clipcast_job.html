@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head>
+<title>Software Engineer Intern (Tech and Product) - 2027 Summer - ClipCast</title>
+<style>.apply { cursor: pointer; display: inline-block; padding: 8px 24px; }</style></head>
+<body>
+<div id="root"></div>
+<script>
+// The app mounts on an animation frame, and waits to be looked at first.
+function mount() {
+  const root = document.getElementById("root");
+  root.innerHTML =
+    '<a href="{{BASE}}/clipcast/">Jobs</a> <a href="{{BASE}}/clipcast/login">Sign in</a>' +
+    '<h1>Software Engineer Intern (Tech and Product) - 2027 Summer</h1>' +
+    '<p>San Jose · Internship</p><p>Responsibilities…</p>' +
+    '<div class="footer-bar"><div class="apply"><span>Apply</span></div></div>';
+  root.querySelector(".apply").addEventListener("click", () => {
+    location.href = "{{BASE}}/form";
+  });
+}
+function start() { requestAnimationFrame(mount); }
+if (document.visibilityState === "visible") start();
+else document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") start();
+}, { once: true });
+</script>
+</body></html>

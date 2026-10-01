@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><title>Apply | Climatek Technologies</title></head>
+<!-- "cookie" in the BODY's class: the whole page is not a cookie banner. -->
+<body class="apply-page cookie-popup-top">
+<header role="banner"><a class="btn" href="{{BASE}}/global/en/search-results">All Jobs</a>
+  <a class="btn" href="{{BASE}}/phenom/login">Candidate login</a></header>
+<div class="phs-cookie-popup-area" role="dialog" aria-label="cookie">
+  <p>We use cookies.</p><button type="button">Allow</button><button type="button">Deny</button></div>
+<span>You are applying for -</span>
+<h2 class="job-title"><a href="{{BASE}}/global/en/job/JR-40017/Software-Development-Engineering-Intern"
+   target="_blank">Software Development Engineering Intern (JR-40017)</a></h2>
+<div class="navigation-summary" role="toolbar" id="breadcrumb-summary">
+  <ul class="progressbarlist breadcrumb-list">
+    <li role="button" class="slide progress-current" tabindex="-1" aria-current="step"><a tabindex="-1"><span class="title">Privacy Agreement</span></a></li>
+    <li role="button" class="slide" tabindex="-1"><a tabindex="-1"><span class="title">My Information</span></a></li>
+    <li role="button" class="slide" tabindex="-1"><a tabindex="-1"><span class="title">My Experience</span></a></li>
+    <li role="button" class="slide" tabindex="-1"><a tabindex="-1"><span class="title">Application Questions</span></a></li>
+    <li role="button" class="slide" tabindex="-1"><a tabindex="-1"><span class="title">Review</span></a></li>
+  </ul>
+</div>
+<div id="step"></div>
+<script>
+const step = document.getElementById("step");
+const pressed = [];
+document.querySelectorAll(".progressbarlist li").forEach((li) =>
+  li.addEventListener("click", () => pressed.push(li.innerText.trim())));
+window.__pressedSteps = pressed;
+function privacy() {
+  step.innerHTML = '<h1>Privacy Agreement</h1><p>By entering your data into the tool and ' +
+    'submitting your application, you acknowledge that you have read this privacy statement.</p>' +
+    // As on the real page: the two buttons are a form's, with a fieldset and
+    // hidden inputs but nothing to fill.
+    '<form class="rjsf" onsubmit="return false"><fieldset>' +
+    '<input type="hidden" id="stepNum" value="1"><input type="hidden" id="jobSeqNo" value="JR40017">' +
+    '</fieldset><button type="submit" class="btn" id="accept">I accept</button> ' +
+    '<button type="button" class="btn" id="refuse">I refuse</button></form>';
+  document.getElementById("accept").onclick = information;
+}
+function information() {
+  history.replaceState(null, "", location.pathname + "?jobSeqNo=JR40017&step=2");
+  step.innerHTML = '<h2>My Information</h2><form class="rjsf" onsubmit="return false"><fieldset id="cntryFields">' +
+    '<label for="firstName">First Name*</label><input type="text" id="firstName" aria-label="First Name"><br>' +
+    '<label for="lastName">Last Name*</label><input type="text" id="lastName" aria-label="Last Name"><br>' +
+    '<label for="email">Email Address*</label><input type="text" id="email" aria-label="Email Address"><br>' +
+    '</fieldset><button type="button" class="btn btn-navigate btn-prev" id="previous">Previous</button> ' +
+    '<button type="submit" class="btn btn-navigate btn-next" id="next">Next</button></form>';
+  document.getElementById("next").onclick = review;
+}
+function review() {
+  history.replaceState(null, "", location.pathname + "?jobSeqNo=JR40017&step=8");
+  step.innerHTML = '<h2>Review</h2><form onsubmit="return false">' +
+    '<label for="sig">Type your full name</label><input type="text" id="sig"><br>' +
+    '<button type="button" class="btn" id="submit">Submit</button></form>';
+}
+privacy();
+</script>
+</body></html>

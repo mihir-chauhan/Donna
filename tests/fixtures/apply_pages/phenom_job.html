@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><head>
+<title>Software Development Engineering Intern in Lakeview, Minnesota, United States of America | Engineering at Climatek Technologies</title></head>
+<body class="job-page cookie-popup-top">
+<header role="banner">
+  <a href="{{BASE}}/phenom/home"><img alt="Company Logo" src="data:,"></a>
+  <a class="btn" href="{{BASE}}/global/en/search-results">All Jobs</a>
+  <button type="button">Get to know us</button><button type="button">Resources</button>
+  <a class="btn" href="{{BASE}}/phenom/login">Candidate login</a>
+  <button type="button" aria-label="Language">Language</button>
+  <input type="text" id="language-selector" name="language-listbox" role="combobox"
+         placeholder="Enter location or Language" style="display:none">
+</header>
+<div class="phs-cookie-popup-area" role="dialog" aria-label="cookie">
+  <p>We use cookies.</p><button type="button">Deny</button><button type="button">Allow</button>
+</div>
+<main>
+  <!-- Phenom draws each widget when it comes into view, on an animation frame. -->
+  <section id="job-details" data-ph-widget="job-details" style="min-height:300px"></section>
+  <section id="similar" style="min-height:200px"></section>
+  <div class="job-alert"><form>
+    <h3>Get notified for similar jobs</h3>
+    <label for="notifiedEmail">Enter Email address (Required)</label>
+    <input type="email" id="notifiedEmail" name="notifiedEmail" placeholder="your@email.com"
+           aria-label="Please enter your email address">
+    <button type="submit">Activate</button></form></div>
+</main>
+<div id="PhenomChatbot" class="chatbot-window">
+  <div class="chatbot-text">Hi There! Are you interested in this job?</div>
+  <button type="button" class="chatbot-button"><div class="chatbot-text">I'm interested</div></button>
+  <input type="text" id="PhenomChatbotFooterInput" placeholder="Ask anything">
+</div>
+<script>
+const widget = document.getElementById("job-details");
+const seen = new IntersectionObserver((entries) => {
+  if (!entries.some((e) => e.isIntersecting)) return;
+  seen.disconnect();
+  requestAnimationFrame(() => {
+    widget.innerHTML =
+      '<h1>Software Development Engineering Intern</h1>' +
+      '<label><input type="checkbox" role="checkbox" id="save-1-JR40017" ' +
+      'aria-label="Save Software Development Engineering Intern"> Save</label>' +
+      '<a class="button btn primary-button au-target" target="_self" href="{{BASE}}/global/en/apply?jobSeqNo=JR40017&step=1">' +
+      '<ppc-content>Apply Now</ppc-content></a>' +
+      '<p>Job description…</p>' +
+      '<a class="button btn primary-button au-target" target="_self" href="{{BASE}}/global/en/apply?jobSeqNo=JR40017&step=1">' +
+      '<ppc-content>Apply Now</ppc-content></a>';
+  });
+});
+seen.observe(widget);
+</script>
+</body></html>

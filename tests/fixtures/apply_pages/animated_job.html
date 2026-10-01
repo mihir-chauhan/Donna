@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><title>Animation Engineer | Acme</title></head>
+<body>
+<!-- A page that keeps drawing: counts its animation frames. In a hidden tab
+     the browser gives it none; AJAP's beat must, and briskly. -->
+<h1>Animation Engineer</h1>
+<a class="btn" href="{{BASE}}/form">Apply</a>
+<script>
+window.__frames = 0;
+(function loop() { window.__frames++; requestAnimationFrame(loop); })();
+</script>
+</body></html>

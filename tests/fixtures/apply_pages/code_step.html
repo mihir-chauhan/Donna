@@ -1,0 +1,10 @@
+<!doctype html><html><head><title>Verify your email</title></head><body>
+<!-- A sign-in step: the code box and its button share a form, and the button
+     says Confirm. Remote sign-in presses it (auth_step); nothing else may. -->
+<h1>Enter the verification code we emailed you</h1>
+<form action="{{BASE}}/verified" method="get">
+  <label for="code">Verification code</label>
+  <input id="code" name="code" type="text" autocomplete="one-time-code">
+  <button type="submit">Confirm</button>
+</form>
+</body></html>

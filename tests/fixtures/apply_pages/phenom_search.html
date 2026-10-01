@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><title>Search results | Climatek Technologies</title></head>
+<body class="search-page cookie-popup-top">
+<header role="banner">
+  <a href="{{BASE}}/phenom/home"><img alt="Company Logo" src="data:,"></a>
+  <a class="btn" href="{{BASE}}/global/en/search-results">All Jobs</a>
+  <a class="btn" href="{{BASE}}/phenom/login">Candidate login</a>
+</header>
+<main>
+  <form class="search-form">
+    <input type="text" id="typehead" name="typehead" placeholder="Search for Job Title">
+    <input type="text" id="gllocationInput" name="location" placeholder="Enter location">
+    <button type="submit">Search</button>
+  </form>
+  <div class="phs-facet-results">
+    <div id="CategoryBody">
+      <input type="search" id="facetInput_0" placeholder="Search in Category">
+      <ul>
+        <li><label><input type="checkbox" role="checkbox" id="category_phs_0" name="category_phs_0" aria-label="Sales 530 jobs"><span class="result-text">Sales</span> (530) <span>Jobs</span></label></li>
+        <li><label><input type="checkbox" role="checkbox" id="category_phs_1" name="category_phs_1" aria-label="Services 511 jobs"><span class="result-text">Services</span> (511) <span>Jobs</span></label></li>
+        <li><label><input type="checkbox" role="checkbox" id="category_phs_3" name="category_phs_3" aria-label="Engineering 171 jobs"><span class="result-text">Engineering</span> (171) <span>Jobs</span></label></li>
+        <li><label><input type="checkbox" role="checkbox" id="category_phs_5" name="category_phs_5" aria-label="Information Technology 41 jobs"><span class="result-text">Information Technology</span> (41) <span>Jobs</span></label></li>
+      </ul>
+    </div>
+  </div>
+  <label for="sortselect">Sort by</label>
+  <select id="sortselect" name="sortselect"><option>Most relevant</option><option>Most recent</option></select>
+  <ul class="jobs-list">
+    <li><a href="{{BASE}}/global/en/job/JR-10001/Account-Manager">Account Manager</a><button type="button" aria-label="Save Account Manager">Save</button></li>
+    <li><a href="{{BASE}}/global/en/job/JR-10002/Service-Technician">Service Technician</a><button type="button" aria-label="Save Service Technician">Save</button></li>
+    <li><a href="{{BASE}}/global/en/job/JR-10003/Sales-Engineer">Sales Engineer</a><button type="button" aria-label="Save Sales Engineer">Save</button></li>
+    <li><a href="{{BASE}}/global/en/job/JR-10004/Controls-Technician">Controls Technician</a><button type="button" aria-label="Save Controls Technician">Save</button></li>
+    <li><a href="{{BASE}}/global/en/job/JR-10005/HVAC-Mechanic">HVAC Mechanic</a><button type="button" aria-label="Save HVAC Mechanic">Save</button></li>
+  </ul>
+  <nav class="pagination" aria-label="Pagination">
+    <a class="btn" href="{{BASE}}/global/en/search-results?from=0">1</a>
+    <a class="btn" href="{{BASE}}/global/en/search-results?from=10&s=1">2</a>
+    <a class="btn" href="{{BASE}}/global/en/search-results?from=20&s=1">3</a>
+    <a class="btn next-btn" href="{{BASE}}/global/en/search-results?from=10&s=1">Next</a>
+  </nav>
+</main>
+</body></html>

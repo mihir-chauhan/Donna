@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><title>Software Engineer - Internship at TicketNest | TicketNest</title></head>
+<body>
+<div id="global-nav-search">
+  <form role="search"><div role="combobox"><input type="text" id="quicksearch-input" name="search"
+     aria-label="Search by team, artist, event, or venue" placeholder="What do you want to see live?"></div></form>
+  <button type="button">Sign in</button><button type="button" aria-label="Main menu"></button>
+</div>
+<a href="{{BASE}}/ticketnest/jobs">View all jobs</a>
+<h1>Software Engineer - Internship</h1><p>New York, New York</p>
+<!-- A spinner until the Greenhouse frame is added, which the page does once
+     this box scrolls into view. -->
+<div id="embed" class="GreenhouseEmbed" style="min-height:160px"><div class="spinner" aria-label="Loading"></div></div>
+<div><footer data-testid="account-manager-footer">
+  <h2>Download the App</h2>
+  <form action="" method="post" class="TextAppLink__Form">
+    <label for="phone"><div></div></label>
+    <input id="phone" name="phone" type="tel" autocomplete="tel" aria-label="Enter your phone number"
+           placeholder="Enter your phone number" aria-describedby="download-sms-constraint">
+    <button type="submit" title="Send a download link to your phone"><svg width="24" height="24"></svg></button>
+    <p id="download-sms-constraint">Message and data rates may apply.</p>
+  </form>
+  <button type="button">English USD</button><button type="button">Your privacy choices</button>
+</footer></div>
+<script>
+const box = document.getElementById("embed");
+const seen = new IntersectionObserver((entries) => {
+  if (!entries.some((e) => e.isIntersecting)) return;
+  seen.disconnect();
+  box.innerHTML = '<iframe id="grnhse_iframe" width="100%" height="900" frameborder="0" ' +
+    'title="Greenhouse Job Board" ' +
+    'src="{{ATS}}/embed/job_app?for=ticketnest&token=8100042"></iframe>';
+});
+seen.observe(box);
+</script>
+</body></html>
