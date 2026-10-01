@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><title>Software Development Engineering Intern | Climatek Technologies | LinkedIn</title></head>
+<body>
+<!-- The same blue Apply as a script button (LinkedIn's older page, and many
+     boards): it opens the employer's site in a NEW TAB with window.open.
+     A person's click gets the tab; a click that is not a person's is refused
+     by Chrome's pop-up blocker. ?late=1: the page opens a blank tab first and
+     sends it to the address a moment later, as some sites do. -->
+<header role="banner"><input placeholder="Search" role="combobox" aria-label="Search" type="text"></header>
+<main>
+  <h1>Software Development Engineering Intern</h1>
+  <p>Climatek Technologies · Lakeview, MN · Responses managed off LinkedIn</p>
+  <button type="button" id="apply" class="jobs-apply-button artdeco-button" role="link"
+          aria-label="Apply to Software Development Engineering Intern on company website">
+    <span class="artdeco-button__text">Apply</span><svg width="16" height="16" aria-hidden="true"></svg></button>
+  <button type="button" aria-label="Save the job"><span>Save</span></button>
+  <h2>About the job</h2><p>Build software for climate systems.</p>
+</main>
+<script>
+const target = "{{CAREERS}}/global/en/apply?jobSeqNo=JR40017&step=1";
+const late = /[?&]late=1/.test(location.search);
+window.__tabs = [];
+document.getElementById("apply").addEventListener("click", () => {
+  if (!late) {
+    window.__tabs.push(!!window.open(target, "_blank"));
+    return;
+  }
+  const tab = window.open("", "_blank");
+  window.__tabs.push(!!tab);
+  Promise.resolve().then(() => { if (tab) tab.location.href = target; });
+});
+</script>
+</body></html>
