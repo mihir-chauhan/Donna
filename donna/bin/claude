@@ -1,0 +1,187 @@
+#!/usr/bin/env python3
+"""`claude`, through Donna's plan -> API key switch (donna/claude_auth.py).
+
+For Claude calls made by scripts outside the AJAP repo (launchd jobs, cron
+scripts, other local tools that shell out to `claude -p`): their PATH puts
+this directory first.
+
+  - On the plan (the default), or when the caller already chose a credential
+    (DONNA_CLAUDE_MODE set: Donna's own call sites), or for anything but a
+    `-p` run: exec the real CLI. Nothing changes.
+  - While the plan's limit is hit: the real CLI runs on the API key (through
+    the apiKeyHelper; the plan's token blanked), its output passes straight
+    through, and the cost in its result is counted against the day's API cap. A text-format run is
+    made in JSON and printed as text, so the cost can be read.
+  - On the plan, a text or json `-p` run whose answer is the plan's own limit
+    notice switches everything to the key (claude_auth.limit_hit) and is made
+    once more there, same arguments and stdin. Stream runs pass through unchanged.
+"""
+import json
+import os
+import select
+import signal
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.realpath(__file__))
+REPO = os.path.dirname(os.path.dirname(HERE))
+
+
+def real_claude() -> str:
+    for d in os.environ.get("PATH", "").split(os.pathsep):
+        p = os.path.join(d, "claude")
+        if d and os.path.realpath(d) != HERE and os.path.isfile(p) and os.access(p, os.X_OK) \
+                and os.path.realpath(p) != os.path.realpath(__file__):
+            return p
+    return os.path.expanduser("~/.local/bin/claude")
+
+
+def output_format(argv: list):
+    for i, a in enumerate(argv):
+        if a == "--output-format" and i + 1 < len(argv):
+            return argv[i + 1], i + 1
+        if a.startswith("--output-format="):
+            return a.split("=", 1)[1], i
+    return "text", None
+
+
+def read_stdin(wait: float = 3.0):
+    """The caller's stdin, read up front so a call the plan refused can be made
+    again on the key with the same prompt. None: a terminal, or nothing arrived
+    within `wait` (then the child inherits stdin as before)."""
+    try:
+        fd = sys.stdin.fileno()
+        if os.isatty(fd):
+            return None
+        if select.select([fd], [], [], wait)[0]:
+            return sys.stdin.buffer.read()
+    except (OSError, ValueError):
+        pass
+    return None
+
+
+def result_of(buf: bytes):
+    """The `result` event in a json run's output (an object, or the list
+    --verbose prints), else None."""
+    try:
+        data = json.loads(buf or b"{}")
+    except ValueError:
+        return None
+    if isinstance(data, list):
+        data = next((e for e in reversed(data) if isinstance(e, dict) and e.get("type") == "result"), None)
+    return data if isinstance(data, dict) else None
+
+
+def attempt(real: str, args: list, env: dict, stdin_data, stream: bool):
+    """Run the CLI once: (exit code, stdout bytes, last result event)."""
+    proc = subprocess.Popen([real] + args, env=env, stdout=subprocess.PIPE,
+                            stdin=subprocess.PIPE if stdin_data is not None else None)
+    for sig in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
+        signal.signal(sig, lambda s, f: proc.send_signal(s))
+    if stdin_data is not None:
+        try:
+            proc.stdin.write(stdin_data)
+            proc.stdin.close()
+        except OSError:
+            pass
+    last, buf = None, []
+    for line in proc.stdout:
+        if stream:
+            sys.stdout.buffer.write(line)
+            sys.stdout.buffer.flush()
+        else:
+            buf.append(line)
+        if stream and b'"result"' in line:
+            try:
+                ev = json.loads(line)
+                if ev.get("type") == "result":
+                    last = ev
+            except ValueError:
+                pass
+    rc = proc.wait()
+    out = b"".join(buf)
+    return rc, out, (last if stream else result_of(out))
+
+
+def on_key(real, argv, env, ov, fmt, at, stdin_data, claude_auth) -> int:
+    args = list(argv)
+    if "--settings" in args or any(a.startswith("--settings=") for a in args):
+        env["ANTHROPIC_API_KEY"] = claude_auth.key()    # their own settings: the key goes in env
+    else:
+        args += claude_auth.cli_args(ov)                # the apiKeyHelper (key never in env)
+    as_text = fmt == "text"
+    if as_text:                             # read the cost from JSON, print text
+        if at is None:
+            args += ["--output-format", "json"]
+        elif args[at].startswith("--output-format="):
+            args[at] = "--output-format=json"
+        else:
+            args[at] = "json"
+    rc, out, last = attempt(real, args, env, stdin_data, stream=fmt not in ("text", "json"))
+    if fmt == "json":
+        sys.stdout.buffer.write(out)
+    if as_text:
+        if isinstance(last, dict) and "result" in last:
+            sys.stdout.write(str(last.get("result") or "") + "\n")
+            if last.get("is_error") and rc == 0:
+                rc = 1
+        else:
+            sys.stdout.buffer.write(out)
+    sys.stdout.flush()
+    if isinstance(last, dict):
+        try:
+            claude_auth.spend(float(last.get("total_cost_usd") or 0),
+                              "script: " + os.path.basename(os.getcwd())[:40])
+            err = str(last.get("result") or "") if last.get("is_error") else ""
+            if err and claude_auth.key_problem(err):
+                claude_auth.key_failed(err)
+        except Exception:
+            pass
+    return rc
+
+
+def main() -> int:
+    argv = sys.argv[1:]
+    real = real_claude()
+    if os.environ.get("DONNA_CLAUDE_MODE") or not ({"-p", "--print"} & set(argv)):
+        os.execv(real, [real] + argv)
+    try:
+        sys.path.insert(0, REPO)
+        from donna import claude_auth
+        ov = claude_auth.env(claude_auth.BACKGROUND)
+        env = claude_auth.apply_env(os.environ, ov)
+    except Exception:                       # never break the caller
+        os.execv(real, [real] + argv)
+    fmt, at = output_format(argv)
+    if ov.get("DONNA_CLAUDE_MODE") != claude_auth.API and fmt not in ("text", "json"):
+        os.execve(real, [real] + argv, env)     # a stream can't be replayed: unchanged
+    stdin_data = read_stdin()
+    if ov.get("DONNA_CLAUDE_MODE") == claude_auth.API:
+        return on_key(real, argv, env, ov, fmt, at, stdin_data, claude_auth)
+
+    # On the plan: run as asked, but hold the output; if it is the plan's
+    # limit notice, switch (claude_auth.limit_hit) and make the call again on the key.
+    rc, out, last = attempt(real, argv, env, stdin_data, stream=False)
+    notice = ""
+    if fmt == "json" and isinstance(last, dict) and last.get("is_error"):
+        notice = str(last.get("result") or "")
+        notice = notice if claude_auth.is_limit(notice, error=True) else ""
+    elif fmt == "text" and claude_auth.is_limit(out.decode(errors="replace").strip()):
+        notice = out.decode(errors="replace").strip()
+    if notice:
+        try:
+            if claude_auth.limit_hit(notice, source="script: " + os.path.basename(os.getcwd())[:40],
+                                     priority=claude_auth.BACKGROUND):
+                ov = claude_auth.env(claude_auth.BACKGROUND)
+                if ov.get("DONNA_CLAUDE_MODE") == claude_auth.API:
+                    return on_key(real, argv, claude_auth.apply_env(os.environ, ov), ov, fmt, at,
+                                  stdin_data, claude_auth)
+        except Exception:
+            pass
+    sys.stdout.buffer.write(out)
+    sys.stdout.flush()
+    return rc
+
+
+if __name__ == "__main__":
+    sys.exit(main())

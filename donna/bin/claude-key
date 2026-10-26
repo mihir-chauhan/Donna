@@ -1,0 +1,13 @@
+#!/bin/sh
+# Claude Code's apiKeyHelper while the plan's limit is hit (donna/claude_auth.py):
+# prints the fallback Anthropic key from its mode-600 file, so the key is never
+# in any process environment (the agent's shell commands can't see it).
+for f in "${DONNA_CLAUDE_KEY_FILE:-}" "$HOME/.config/donna/claude-fallback.env"; do
+  if [ -n "$f" ] && [ -r "$f" ]; then
+    k="$(sed -n 's/^ANTHROPIC_FALLBACK_API_KEY=//p' "$f" | head -1 | tr -d "\"' ")"
+    if [ -n "$k" ]; then printf '%s\n' "$k"; exit 0; fi
+  fi
+  [ -n "${DONNA_CLAUDE_KEY_FILE:-}" ] && break     # an explicit file is the only one
+done
+echo "claude-key: no fallback key" >&2
+exit 1
