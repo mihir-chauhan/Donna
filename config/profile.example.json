@@ -1,0 +1,97 @@
+{
+  "personal": {
+    "first_name": "Jordan",
+    "last_name": "Example",
+    "preferred_name": "Jordan",
+    "full_name": "Jordan Example",
+    "email": "jordan.example@example.com",
+    "phone_country_code": "+1",
+    "phone": "5555550123",
+    "phone_formatted": "(555) 555-0123",
+    "location": "Springfield, Illinois, United States",
+    "city": "Springfield",
+    "state": "Illinois",
+    "country": "United States",
+    "address": "100 Main St",
+    "zip": "62701",
+    "linkedin": "https://www.linkedin.com/in/jordan-example",
+    "github": "https://github.com/jordan-example",
+    "website": "",
+    "pronouns": ""
+  },
+  "eeo": {
+    "gender": "Decline to self-identify",
+    "hispanic_or_latino": "Decline to self-identify",
+    "race": "Decline to self-identify",
+    "veteran_status": "I am not a protected veteran",
+    "disability_status": "I do not wish to answer"
+  },
+  "work_authorization": {
+    "work_authorization": "Yes",
+    "needs_sponsorship": "No"
+  },
+  "documents": {
+    "resume": "asset/Resume.pdf",
+    "resume_source": "asset/resume.tex",
+    "letter": "",
+    "transcript": ""
+  },
+  "education": [
+    {
+      "school": "State University",
+      "college": "College of Engineering",
+      "location": "Springfield, IL",
+      "degree": "B.S.",
+      "major": "Computer Science",
+      "concentration": "",
+      "minor": "Mathematics",
+      "gpa": "3.60",
+      "start_date": "2024-08",
+      "grad_date": "2028-05",
+      "coursework": ["Data Structures", "Operating Systems", "Machine Learning"]
+    }
+  ],
+  "jobs": [
+    {
+      "organization": "Example Corp",
+      "title": "Software Engineering Intern",
+      "type": "Internship",
+      "location": "Remote",
+      "start_date": "2026-05",
+      "end_date": "2026-08",
+      "current": false,
+      "highlights": [
+        "Built an internal dashboard in Python and React used by 40 engineers.",
+        "Cut a nightly batch job from 2 hours to 15 minutes by batching queries."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Campus Bus Tracker",
+      "subtitle": "Real-time bus arrival web app",
+      "award": "",
+      "location": "",
+      "date": "2025-11",
+      "links": {"devpost": "", "github": "https://github.com/jordan-example/bus-tracker"},
+      "highlights": ["Python + FastAPI backend polling a public GTFS feed."]
+    }
+  ],
+  "skills": {
+    "languages": ["Python", "TypeScript", "C"],
+    "backend_and_systems": ["FastAPI", "PostgreSQL", "Linux"],
+    "ml_and_data": ["pandas", "scikit-learn"],
+    "cloud_and_devops": ["Docker", "GitHub Actions"]
+  },
+  "preferences": {
+    "start_date": "May 2027",
+    "willing_to_relocate": "Yes",
+    "work_arrangement": "Hybrid",
+    "how_did_you_hear": "Company website",
+    "over_18": "Yes",
+    "previously_employed": "No",
+    "relatives_at_company": "No",
+    "referred": "No",
+    "non_compete": "No"
+  }
+}

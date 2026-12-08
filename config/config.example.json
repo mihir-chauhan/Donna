@@ -1,0 +1,92 @@
+{
+  "_comment": "Example data/donna/config.json. Every key is optional; see donna/settings.py for all of them and their defaults. `python -m donna onboard` writes the basic ones.",
+  "quiet_tz": "America/Chicago",
+  "quiet_hours": true,
+  "quiet_start_hour": 0,
+  "quiet_end_hour": 8,
+  "daily_brief_hour": 8,
+  "school_name": "State University",
+  "brightspace_url": "https://school.brightspace.com",
+  "sso_users": {
+    "alex": "alex@example.edu"
+  },
+  "home_location": {
+    "name": "City Library, Springfield, IL",
+    "lat": 39.799,
+    "lon": -89.644
+  },
+  "github_repo": "",
+  "agent_prefix": "",
+  "call_people": [
+    "alex"
+  ],
+  "findmy": true,
+  "private_paths": [
+    "~/Vault/data"
+  ],
+  "never_mention": {
+    "alex": [
+      "Old Employer Inc"
+    ]
+  },
+  "task_updates": "quiet",
+  "proactive_exams": [
+    [
+      "CS 101 midterm",
+      "2026-10-06"
+    ]
+  ],
+  "proactive_watch": [
+    {
+      "name": "Thesis",
+      "path": "~/Donna/Alex/thesis",
+      "note": "chapter drafts; flag anything waiting on Alex"
+    },
+    {
+      "name": "Side project",
+      "path": "~/src/side-project",
+      "github": {
+        "repo": "your-user/side-project",
+        "search": "bug"
+      }
+    }
+  ],
+  "proactive_hands_off": [
+    "recruiter@example.com"
+  ],
+  "training_plan": "",
+  "insight_projects": {
+    "thesis": [
+      "thesis",
+      "chapter",
+      "advisor"
+    ]
+  },
+  "workout_calls": false,
+  "workout_calendar": "Training Plan",
+  "workout_race_name": "",
+  "workout_race_date": "",
+  "wake_checks": [
+    {
+      "name": "class",
+      "person": "alex",
+      "days": [
+        "mon",
+        "wed",
+        "fri"
+      ],
+      "at": "12:30",
+      "since": "09:00",
+      "text": "Haven't heard from you since 9am and class is at 1:30, an hour from now."
+    }
+  ],
+  "instagram": false,
+  "instagram_account": "",
+  "instagram_people": {
+    "alex": "alex.instagram.username"
+  },
+  "instagram_owner_ids": {
+    "alex": "1234567890"
+  },
+  "dj_project_dir": ""
+}

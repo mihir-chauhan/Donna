@@ -1,0 +1,42 @@
+{
+  "people": [
+    {
+      "id": "alex",
+      "name": "Alex",
+      "contact": "Alex Rivera",
+      "handles": [
+        "+12125550100"
+      ],
+      "calendar": "outlook",
+      "sso_user": "alex@example.edu",
+      "profile": "Alex studies computer science at State University and runs a small robotics club."
+    },
+    {
+      "id": "me",
+      "name": "Sam",
+      "contact": "Sam Lee",
+      "calendar": "google"
+    }
+  ],
+  "owner": "alex",
+  "timezone": "America/Chicago",
+  "quiet_hours": {
+    "enabled": true,
+    "start": 0,
+    "end": 8
+  },
+  "school_name": "State University",
+  "brightspace_url": "https://school.brightspace.com",
+  "home_location": {
+    "name": "City Library, Springfield, IL",
+    "lat": 39.799,
+    "lon": -89.644
+  },
+  "integrations": {
+    "findmy": true,
+    "calls": true,
+    "jobs": false,
+    "instagram": false
+  },
+  "env": {}
+}

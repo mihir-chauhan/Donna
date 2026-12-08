@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "owner": "alex",
+  "people": [
+    {"id": "alex", "name": "Alex", "contact": "Alex Rivera", "calendar": "outlook"},
+    {"id": "me", "name": "Sam", "contact": "Sam Lee", "calendar": "google"}
+  ]
+}
