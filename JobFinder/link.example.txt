@@ -1,0 +1,4 @@
+# Saved-search URLs, one per line (# starts a comment). Paste the address of a
+# search you set up on the site, with your own filters. For example:
+# https://www.linkedin.com/jobs/search/?keywords=software%20engineer%20intern&f_E=1
+# https://www.indeed.com/jobs?q=software+engineer+intern&l=United+States
