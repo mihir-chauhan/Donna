@@ -49,6 +49,12 @@ becomes a Claude Code agent that works in the background and reports back
 when it's done. She asks before she spends money or messages anyone other
 than you. The rest she just handles.
 
+You don't configure her, you tell her. Say "stop asking me to confirm
+calendar holds" once and it's saved to her preferences as a standing
+rule, pinned to her replies. She picks up how you text, who the
+people in your life are and how you like things done, so the more you use
+her, the better she understands you.
+
 Under the hood, every incoming text (or burst of texts) is one Claude
 Agent SDK turn on your own Claude Code login, with your profile, long-term
 memory, a texting style learned from you, and tools for calendar, mail,
@@ -70,7 +76,8 @@ a setup wizard writes on your machine.
 <td width="50%" valign="top">
 
 **🌅 Handles things before you ask**<br>
-A 20-minute loop checks everything. Every few hours (sooner when
+A 20-minute loop checks your mail, calendar, deadlines and her own running
+agents, nudges a stalled one and restarts it if it stays stuck. Every few hours (sooner when
 important mail lands) she does the prep that's due: reply drafts for
 important emails, a one-page brief for tomorrow's meetings, a review plan
 for exams in the next week, a checklist for deadlines in 48 hours. At 8:00 she sends a short briefing plus a detailed PDF, and quiet
@@ -121,12 +128,14 @@ PR); tasks on other repos are told to use the same gate.
 </td>
 <td valign="top">
 
-**🔁 Learns from what you send her**<br>
-Finds you send her (or she spots in her feed) land in an insights file
-for the project they help, and the next agent working on that project
-reads it first. Once a day an agent tests the queued finds and builds what
-holds up. An idea for a new ability of her own becomes a self-upgrade task
-on her code, shipped through the same QA and review gate.
+**🔁 Picks up new tools on her own**<br>
+Reels you send her land in an insights file for the project they help,
+and the next agent on that project reads it first. Once a day an agent
+tests the queued finds against something real and builds what holds up,
+her own code included. If her Instagram is on, she also browses her own
+feed, and a new ability worth adding starts a self-upgrade task (at most
+one a day). Her code ships through `donna deploy`, which refuses a change
+without a passed QA and review gate (except a logged emergency skip).
 
 </td>
 </tr>
@@ -145,17 +154,22 @@ brain and tools as on iMessage. Off by default.
 **💬 Texts like a person**<br>
 Reads your 1:1 iMessage chat (`chat.db`) and replies through Messages, from
 her own Apple ID. Batches bursts of texts into one turn and learns how you
-write (length, emoji, punctuation, slang) to match it.
+write (length, emoji, punctuation, slang) from your own messages, refining
+that style guide every 20 texts so her replies sound like your thread.
 
 </td>
 </tr>
 <tr>
 <td valign="top">
 
-**🧠 Remembers everything**<br>
-Long-term memory in SQLite plus Markdown notes, reminders and a per-person
-`profile.md`. When a conversation goes quiet, a reflection pass folds what
-was said into durable memory: facts merged, outdated ones replaced.
+**🧠 Tell her once**<br>
+"Remember that…" or "stop doing X" is saved to long-term memory right
+away, and when a chat goes quiet a reflection pass folds the rest in:
+facts merged, outdated ones replaced. Preferences and never/always rules
+are pinned to every reply (newest first, up to 3,500 characters), tasks
+you start from chat get the recent chat and the start of each notes file, and she's shown
+her recent offers so she doesn't repeat them. Memory is SQLite plus
+Markdown notes you can read and edit, per person.
 
 </td>
 <td valign="top">
@@ -196,7 +210,7 @@ Optional extra: **AJAP**, a bundled job-application helper
 | Feature | Needs macOS | Docs |
 |---|:-:|---|
 | iMessage chat (reads `chat.db`, sends through Messages) | ✅ | [MACOS.md](docs/MACOS.md) |
-| Memory, notes, reminders, style learning | | [ARCHITECTURE.md](docs/ARCHITECTURE.md) |
+| Memory, standing rules, notes, reminders, style learning | | [ARCHITECTURE.md](docs/ARCHITECTURE.md) |
 | Background tasks (Claude Code sessions, git worktrees, ship gate) | ✱ | [TASKS.md](docs/TASKS.md), [SHIPGATE.md](docs/SHIPGATE.md) |
 | Outlook / Microsoft 365 mail and calendar | | [INTEGRATIONS.md](docs/INTEGRATIONS.md) |
 | Google Calendar (OAuth or ICS) | | [INTEGRATIONS.md](docs/INTEGRATIONS.md) |
@@ -214,6 +228,21 @@ Optional extra: **AJAP**, a bundled job-application helper
 ✱ runs anywhere Claude Code runs; the scheduling uses launchd on macOS.
 
 </details>
+
+## Her loops
+
+Donna doesn't wait to be asked. These run on their own (launchd on macOS):
+
+| How often | What she does |
+|---|---|
+| Every 20 min | Proactive check: inbox, next 48h of calendar, Brightspace due dates, reminders, her background agents. A task quiet for 45 min gets a nudge; still stuck at 100 min, it's cancelled and restarted as a follow-up task. A failed task gets one follow-up that diagnoses and finishes it. Urgent things (a deadline within 24h, important mail, a failure she couldn't fix) go on the "needs you" list of her next status update; the rest waits for the briefing. |
+| Every few hours (sooner when important mail lands) | Prep pass: reply drafts, meeting briefs, exam review plans, deadline checklists. Drafts only, nothing sent. |
+| Every 5 min | Zero-token watcher (bash + sqlite, no model) that flags tasks gone quiet or waiting on you. |
+| Every 20 min, texted every 2 hours (8am-10pm) | Supervisor: reads every agent's status lines and sends you one combined update instead of a stream of pings. |
+| 8:00 every morning | Briefing: a short text plus a detailed PDF. |
+| Once a day | Tests the finds you sent her (up to 8 per run) and builds what holds up. |
+| A few times a day, if Instagram is on | Browses her own feed for tech finds; an ability worth adding starts at most one self-upgrade task a day. |
+| After a conversation goes quiet | Reflection: what you said becomes long-term memory. |
 
 ## How it works
 
