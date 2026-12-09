@@ -1,155 +1,333 @@
-# Donna
+<div align="center">
 
-Donna is an always-on personal AI agent that runs on a Mac and that you
-text over iMessage. Think Donna Paulsen from Suits: a chief of staff who
-remembers everything, handles the small stuff before you ask, and texts
-you a sharp briefing every morning. Under the hood every incoming message is
-one Claude Agent SDK turn (on your Claude Code login), with long-term memory,
-a texting style learned from you, and tools for your calendar, mail, school,
-location and files. Big jobs become background Claude Code tasks that text
-you when they finish.
+<img src="docs/img/banner.png" alt="Donna: an always-on iMessage personal assistant that handles things" width="100%">
 
-She can work for one person or several (each with their own 1:1 chat,
-memory and workspace). Who she works for is configuration
-(`data/donna/people.json`), written by `python -m donna onboard`.
+<br>
 
-## Features
+<p>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-0a84ff?style=flat-square"></a>
+  <a href="#tests"><img alt="Tests: 2,981 passing" src="https://img.shields.io/badge/tests-2%2C981%20passing-30d158?style=flat-square"></a>
+  <img alt="Python 3.11+" src="https://img.shields.io/badge/python-3.11%2B-3776ab?style=flat-square&logo=python&logoColor=white">
+  <img alt="Platform: macOS 13+" src="https://img.shields.io/badge/platform-macOS%2013%2B-111111?style=flat-square&logo=apple&logoColor=white">
+  <img alt="Built on the Claude Agent SDK" src="https://img.shields.io/badge/built%20on-Claude%20Agent%20SDK-d97757?style=flat-square">
+  <img alt="Status: private preview" src="https://img.shields.io/badge/status-private%20preview-8b5cf6?style=flat-square">
+</p>
 
-| Feature | Needs macOS | Notes |
-|---|---|---|
-| iMessage chat (reads `chat.db`, sends through Messages) | yes | Messages on the Mac signed in to Donna's own Apple ID |
-| Memory, notes, reminders, style learning | no | `data/donna/<id>/` |
-| Background tasks (Claude Code sessions, git worktrees, ship gate) | no* | docs/TASKS.md, docs/SHIPGATE.md |
-| Outlook / Microsoft 365 mail and calendar (Microsoft Graph) | no | `python -m donna login outlook` |
-| Google Calendar (OAuth or ICS) | no | `python -m donna login google` |
-| Brightspace (D2L) courses, due dates, grades | no | `brightspace_url` + SSO; headless browser |
-| Weather, places, hours, directions (live) | no | National Weather Service, Open-Meteo, Google Maps |
-| Find My live location for "near me" | yes | docs/FINDMY.md |
-| FaceTime Audio calls (answer, call you, escalate important reminders) | yes | BlackHole, Kokoro voice, Swift ears helper: docs/CALLS.md |
-| Quiet hours and the morning summary | no | docs/QUIET_HOURS.md |
-| Proactive loop (checks everything, preps, 8am briefing) | no* | docs/PROACTIVE.md |
-| Claude budget and free hosted models for bulk text | no | docs/BUDGET.md |
-| Instagram DMs as a third channel (off by default) | no | docs/INSTAGRAM.md |
-| AJAP, the bundled job applier (optional) | partly | docs/AJAP.md |
-| Hot deploys, launch agents | yes (launchd) | docs/DEPLOY.md |
+<h3>A chief of staff that lives in your iMessage.</h3>
 
-\* runs anywhere Claude Code runs; scheduling uses launchd on macOS.
-docs/MACOS.md has the full macOS / non-macOS split.
+<p>
+Donna runs on a Mac that stays on. You text her like a person, and she<br>
+remembers everything, keeps your calendar and inbox moving, does long jobs<br>
+in the background, and texts you first when something needs you.
+</p>
+
+<p>
+  <a href="#quick-start"><b>Quick start</b></a> ·
+  <a href="#what-she-does">Features</a> ·
+  <a href="#how-it-works">Architecture</a> ·
+  <a href="#configuration">Configuration</a> ·
+  <a href="docs/">Docs</a> ·
+  <a href="#roadmap">Roadmap</a>
+</p>
+
+</div>
+
+---
+
+## Why Donna
+
+Most assistants wait in an app until you open it. Donna is closer to Donna
+Paulsen from *Suits*: she is already in the thread you use all day, she
+knows what you told her last month, and she handles the small stuff before
+you ask. Every incoming text (or burst of texts) is one Claude Agent SDK turn (on your own Claude
+Code login) with your profile, your long-term memory, a texting style
+learned from you, and tools for calendar, mail, school, location and files.
+Anything bigger than a text becomes a background Claude Code task that
+reports back when it's done.
+
+She can work for one person or a few, each with their own 1:1 chat, memory
+and workspace. Nothing about any particular person is in the code: who she
+works for is configuration that a setup wizard writes on your machine.
+
+<div align="center">
+<img src="docs/img/conversations.png" alt="Three illustrated iMessage threads with Donna: a morning briefing, a background task that reports back with a PDF, and an important reminder that escalates to a FaceTime call" width="100%">
+<br>
+<sub>Illustrations of real flows (morning briefing, background tasks, important reminders). Names and places are made up.</sub>
+</div>
+
+## What she does
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+**💬 Texts like a person**<br>
+Reads your 1:1 iMessage chat (`chat.db`) and replies through Messages, from
+her own Apple ID. Batches bursts of texts into one turn and learns how you
+write (length, emoji, punctuation, slang) to match it.
+
+</td>
+<td width="50%" valign="top">
+
+**🧠 Remembers everything**<br>
+Long-term memory in SQLite plus Markdown notes, reminders and a per-person
+`profile.md`. When a conversation goes quiet, a reflection pass folds what
+was said into durable memory: facts merged, outdated ones replaced.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+**📅 Calendar and mail**<br>
+Outlook / Microsoft 365 (Microsoft Graph) or Google Calendar (OAuth, or a
+read-only ICS link). Reads, drafts, creates and moves events. Sending mail and spending money
+always wait for your "yes".
+
+</td>
+<td valign="top">
+
+**🛠️ Background tasks**<br>
+"Build me…", "research…", "make slides…" become Claude Code sessions, each in
+its own folder. They report progress, ask when blocked and text the result
+with files attached. Code changes go through an independent QA + review gate.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+**🌅 Proactive loop and morning briefing**<br>
+A 20-minute loop checks everything and preps what it can. At 8:00 she sends
+a short briefing plus a detailed PDF, and quiet hours hold everything that
+can wait.
+
+</td>
+<td valign="top">
+
+**📞 FaceTime Audio calls**<br>
+She answers calls, calls you, and escalates important reminders: she keeps
+calling until you pick up or text "got it" (for up to 3 hours by
+default). Local voice (Kokoro) and a small
+Swift helper for listening.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+**📍 Live local info**<br>
+Weather (National Weather Service, Open-Meteo), places, opening hours and
+directions (Google Maps), and Apple Find My for "near me".
+
+</td>
+<td valign="top">
+
+**🎓 School**<br>
+Brightspace (D2L) courses, due dates, announcements and grades through SSO
+and a headless browser.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+**💸 Budget-aware**<br>
+Tracks the day's Claude usage, sends bulk text work to free hosted models,
+and can fail over to Codex when Claude hits a plan limit, with the same
+tools and approval hooks.
+
+</td>
+<td valign="top">
+
+**📦 Moves with you**<br>
+Text her "package yourself" and everything (memory, chats, tasks, settings,
+credentials) goes into one encrypted `.donna` file you import on a new Mac.
+
+</td>
+</tr>
+</table>
+
+Optional extras: Instagram DMs as a third channel (off by default) and
+**AJAP**, a bundled job-application helper ([docs/AJAP.md](docs/AJAP.md)).
+
+<details>
+<summary><b>Which features need macOS?</b></summary>
+
+<br>
+
+| Feature | Needs macOS | Docs |
+|---|:-:|---|
+| iMessage chat (reads `chat.db`, sends through Messages) | ✅ | [MACOS.md](docs/MACOS.md) |
+| Memory, notes, reminders, style learning | | [ARCHITECTURE.md](docs/ARCHITECTURE.md) |
+| Background tasks (Claude Code sessions, git worktrees, ship gate) | ✱ | [TASKS.md](docs/TASKS.md), [SHIPGATE.md](docs/SHIPGATE.md) |
+| Outlook / Microsoft 365 mail and calendar | | [INTEGRATIONS.md](docs/INTEGRATIONS.md) |
+| Google Calendar (OAuth or ICS) | | [INTEGRATIONS.md](docs/INTEGRATIONS.md) |
+| Brightspace (D2L) courses, due dates, grades | | [INTEGRATIONS.md](docs/INTEGRATIONS.md) |
+| Weather, places, hours, directions | | [INTEGRATIONS.md](docs/INTEGRATIONS.md) |
+| Find My live location | ✅ | [FINDMY.md](docs/FINDMY.md) |
+| FaceTime Audio calls and reminder escalation | ✅ | [CALLS.md](docs/CALLS.md) |
+| Quiet hours and the morning summary | | [QUIET_HOURS.md](docs/QUIET_HOURS.md) |
+| Proactive loop and briefing | ✱ | [PROACTIVE.md](docs/PROACTIVE.md) |
+| Claude budget, free models, Codex failover | | [BUDGET.md](docs/BUDGET.md) |
+| Instagram DMs (off by default) | | [INSTAGRAM.md](docs/INSTAGRAM.md) |
+| AJAP job helper (optional) | partly | [AJAP.md](docs/AJAP.md) |
+| Hot deploys, launch agents | ✅ (launchd) | [DEPLOY.md](docs/DEPLOY.md) |
+
+✱ runs anywhere Claude Code runs; the scheduling uses launchd on macOS.
+
+</details>
+
+## How it works
+
+```mermaid
+flowchart TB
+    IM["iMessage<br/>chat.db + Messages"] --> D
+    FT["FaceTime Audio"] --> D
+    IG["Instagram DMs<br/>(optional)"] --> D
+    PR["proactive.py<br/>20-min loop, 8am briefing"] --> D
+
+    D["daemon.py<br/>one process, per-person workers"] --> B
+
+    P["profile.md"] --> B
+    S["style guide"] --> B
+    KB["kb.py<br/>memory: SQLite + notes"] --> B
+
+    B["brain.py<br/>one Claude Agent SDK turn<br/>per message burst"] --> CAP
+    B --> T
+
+    CAP["capabilities.py<br/>calendar, mail, Brightspace,<br/>weather, places, Find My"]
+    T["tools.py<br/>memory, tasks, approvals,<br/>calls, sign-in"] --> TK
+    TK["tasks.py<br/>background Claude Code sessions,<br/>own folder + ship gate"] --> OUT
+    B --> OUT
+
+    OUT(["texts, files and calls back to you"])
+```
+
+Around the core: `quiet.py` (quiet hours), `budget.py` + `freellm.py`
+(Claude budget, free models), `engine.py` + `codex_engine.py` (Codex
+failover), `escalate.py` + `calls.py` (reminder escalation, FaceTime),
+`deploy.py` + `hotreload.py` + `shipgate.py` (shipping changes to the running
+daemon without a restart), and `onboard.py` + `doctor.py` (setup). The full
+tour, including why the `ajap` package is bundled, is in
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Quick start
 
+**You need:** macOS 13+, Homebrew, Python 3.11+ (3.12 recommended), git, and
+[Claude Code](https://docs.anthropic.com/en/docs/claude-code) signed in to
+your Claude plan. A spare Apple ID for Donna to text from. Optional:
+BlackHole and the Xcode command line tools (calls), ffmpeg, gh, node,
+Playwright's Chromium.
+
 ```bash
-git clone <your fork> ~/src/Donna      # anywhere except ~/Donna (that's the workspace root)
+git clone <your fork> ~/src/Donna     # anywhere except ~/Donna (that's the workspace root)
 cd ~/src/Donna
-./install.sh --dry-run                  # optional: check deps + walk the wizard, writes nothing
-./install.sh                            # checks/installs deps, .venv, setup wizard, launch agents
+./install.sh --dry-run                 # optional: check deps and walk the wizard, writes nothing
+./install.sh                           # deps, .venv, setup wizard, launch agents
 ```
 
-`./install.sh` is the same as `./bootstrap.sh`. `--check` only prints the
-dependency table (exit 1 if a required one is missing). Other flags:
-`--yes` (no questions), `--no-onboard`, `--no-launchd`, `--answers FILE`
-(non-interactive setup), `--dry-run` (install nothing, write nothing).
+The wizard asks for each person's first name, Contacts name, iMessage handle
+and calendar account (Outlook / Microsoft 365, Google or none), timezone and
+quiet hours, Brightspace, a default "near me" place, which integrations to
+turn on, and API keys (written to `.env`, never echoed). Then it walks you
+through the macOS permissions:
 
-Nothing about any particular person is in the code: your name, phone /
-iMessage handle, email account, school and keys go into git-ignored files
-(`data/donna/`, `.env`) that the setup wizard writes on your machine.
+| Permission | For | Why |
+|---|---|---|
+| Full Disk Access | the python Donna runs | reading `~/Library/Messages/chat.db` |
+| Automation | Messages, Contacts | sending texts, resolving handles |
+| Accessibility | the same python | Find My, the FaceTime answer button |
+| Microphone | "Donna Ears.app" | FaceTime calls |
 
-What you need: macOS 13+, Homebrew, Python 3.11+ (3.12 recommended), git,
-Claude Code (`claude`, signed in to your Claude plan). Optional: BlackHole
-2ch/16ch and the Xcode command line tools (FaceTime calls), ffmpeg, gh,
-node, Playwright's Chromium.
-
-## Onboarding
+Then connect accounts and start her:
 
 ```bash
-.venv/bin/python -m donna onboard        # interactive; re-run any time
-.venv/bin/python -m donna onboard --non-interactive --from config/answers.example.json
+.venv/bin/python -m donna login outlook --person <id>   # or: login google / login brightspace
+.venv/bin/python -m donna agents install                # daemon, proactive loop + briefing, task watcher, supervisor
+.venv/bin/python -m donna status                        # what's running, last turn, connections
 ```
 
-It asks for each person's first name, Contacts name, iMessage handle and
-email/calendar account (Outlook / Microsoft 365, Google or none), an optional
-second person, timezone and quiet hours, Brightspace (URL + SSO username), a
-default "near me" place, which optional integrations to turn on (Find My,
-FaceTime calls, the AJAP job helper, Instagram) and API keys (written to
-`.env`, never echoed), and seeds each person's
-`data/donna/<id>/profile.md` (who they are, in their words; template
-`config/profile.example.md`). Then it explains the macOS permissions and
-checks what it can:
+Text her from your phone. That's it.
 
-- **Full Disk Access** for the python Donna runs: reads `~/Library/Messages/chat.db`.
-- **Automation** for Messages and Contacts: sending texts, resolving handles.
-- **Accessibility** for the same python: Find My, the FaceTime answer button.
-- **Microphone** for "Donna Ears.app": FaceTime calls.
+<details>
+<summary><b>Installer flags and other commands</b></summary>
 
-Messages on the Mac must be signed in to the Apple ID Donna texts from (her
-own, not yours). Then connect accounts: `python -m donna login outlook
---person <id>`, `login google`, `login brightspace`.
+<br>
+
+`./install.sh` is the same as `./bootstrap.sh`.
+
+| Flag | Does |
+|---|---|
+| `--check` | print the dependency table only (exit 1 if a required one is missing) |
+| `--dry-run` | install nothing, write nothing |
+| `--yes` | no questions |
+| `--answers FILE` | non-interactive setup (see `config/answers.example.json`) |
+| `--no-onboard`, `--no-launchd` | skip the wizard / the launch agents |
+
+| Command | Does |
+|---|---|
+| `python -m donna onboard` | re-run the setup wizard any time |
+| `python -m donna doctor` | check dependencies, permissions, configuration |
+| `python -m donna run` | the daemon in the foreground instead of launchd |
+| `python -m donna agents status` / `uninstall` | manage the launch agents |
+| `python -m donna call-setup` | set up FaceTime calls |
+| `python -m donna budget` | Claude budget report, free-model keys |
+| `python -m donna export` / `import FILE` | move to a new Mac ([MIGRATION.md](docs/MIGRATION.md)) |
+| `python -m donna deploy` | ship a gated change to the running daemon |
+
+Launch agents come from `launchd/*.plist.template` with the label prefix
+`com.donna` (`agent_prefix` in config.json or `DONNA_AGENT_PREFIX`; pick a
+different one if another Donna already runs on the Mac).
+
+</details>
 
 ## Configuration
 
-- `data/donna/people.json`: who Donna works for.
-  ```json
-  {"version": 1, "owner": "alex", "people": [
-    {"id": "alex", "name": "Alex", "contact": "Alex Rivera", "calendar": "outlook",
-     "handles": ["+15555550100"], "findmy_name": "Alex Rivera"},
-    {"id": "me", "name": "Sam", "contact": "Sam Lee", "calendar": "google"}]}
-  ```
-  `owner` is the person the proactive loop, calls, Find My, Instagram and
-  workout calls serve. `handles` and `findmy_name` are optional.
-- `data/donna/config.json`: settings (all optional; defaults in
-  `donna/settings.py`, example `config/config.example.json`, reference
-  docs/CONFIG.md).
-- `data/donna/<id>/profile.md`: per-person profile text Donna reads.
-- `.env`: optional keys and overrides (`.env.example` lists every variable).
+Everything personal lives in git-ignored files the wizard writes:
 
-Data stays where the live layout puts it: `data/donna/<id>/` (memory,
-tokens), `data/` (AJAP), `~/Donna/<Name>/` (each person's workspace).
+| File | What |
+|---|---|
+| `data/donna/people.json` | who Donna works for: names, handles, calendar route, Find My name |
+| `data/donna/config.json` | settings, all optional (defaults in `donna/settings.py`, reference [docs/CONFIG.md](docs/CONFIG.md)) |
+| `data/donna/<id>/profile.md` | who each person is, in their own words (template `config/profile.example.md`) |
+| `.env` | optional keys and overrides (`.env.example` lists every variable) |
 
-## Moving to a new Mac
-
-Text Donna **"package yourself"**, or run `python -m donna export`. Everything
-she knows and works on goes into one encrypted `.donna` file: conversations,
-memory, reminders, task history, workspace projects, AJAP data, settings and
-credentials. With "package yourself" she texts you a fresh passphrase and
-texts again when the file is ready. On the new Mac run `./bootstrap.sh
---no-onboard`, then `python -m donna import FILE`. Import restores
-everything, remaps paths, reinstalls the launch agents and verifies every
-file and database. See [docs/MIGRATION.md](docs/MIGRATION.md), which also
-covers setting up an always-on Mac mini.
-
-## Run
-
-```bash
-.venv/bin/python -m donna agents install   # daemon + proactive loop + task watcher at login
-.venv/bin/python -m donna agents status
-.venv/bin/python -m donna status           # what's running, each person's last turn, connections
-.venv/bin/python -m donna doctor           # dependencies, permissions, configuration
-.venv/bin/python -m donna run              # the daemon in the foreground (instead of launchd)
+```json
+{"version": 1, "owner": "alex", "people": [
+  {"id": "alex", "name": "Alex", "contact": "Alex Rivera", "calendar": "outlook",
+   "handles": ["+15555550100"], "findmy_name": "Alex Rivera"},
+  {"id": "sam", "name": "Sam", "contact": "Sam Lee", "calendar": "google"}]}
 ```
 
-Launch agents come from `launchd/*.plist.template` with label prefix
-`com.donna` (`agent_prefix` in config.json or `DONNA_AGENT_PREFIX`; pick a
-different one if another Donna already runs on the Mac). `python -m donna
-agents uninstall` removes them. FaceTime calls: `python -m donna call-setup`.
+`owner` is the person the proactive loop, calls, Find My and Instagram
+serve. Each person's files live in `data/donna/<id>/` and their workspace in
+`~/Donna/<Name>/`. Every integration can be switched on or off in
+`config.json`; [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md) lists what each
+one needs and walks through adding a new one.
 
-## Integrations
+## Project structure
 
-All optional and switchable in `data/donna/config.json`; see
-[docs/INTEGRATIONS.md](docs/INTEGRATIONS.md) for what each one needs and a
-step-by-step for adding a new one (Canvas LMS is the worked example).
-
-## Workflow skill and agents
-
-`claude/` holds the Claude Code skill (`ship-gate`) and agents
-(`qa-tester`, `ship-reviewer`) that gate every change to Donna before
-`python -m donna deploy` takes it live. The installer offers to copy them
-into `~/.claude/`.
-
-## Security
-
-Donna reads your messages and holds your account tokens. Read
-[SECURITY.md](SECURITY.md) before running her, and never commit `.env` or
-`data/` (both are git-ignored).
+```text
+.
+├── donna/            the assistant: daemon, brain, memory, tools, tasks, calls, proactive loop
+│   ├── ears/         Swift helper that listens on FaceTime calls
+│   ├── watch/        zero-token background-task watcher
+│   └── bin/          small helper executables (Codex MCP proxy)
+├── ajap/             AJAP job helper; also Donna's iMessage send path and chat.db reader
+├── claude/           Claude Code skill (ship-gate) and agents (qa-tester, ship-reviewer)
+├── config/           example people / config / profile / wizard answers
+├── docs/             one page per subsystem
+├── launchd/          launch agent templates
+├── tests/            pytest suite with fictional people and fakes
+├── evals/            runnable eval suite for AJAP's model flows
+├── extension/        Chrome extension used by AJAP
+├── JobFinder/        local C++ job-list backend (AJAP)
+├── bakeoff/          model bake-off on a mock job site (AJAP)
+├── scripts/          end-to-end and smoke scripts
+├── install.sh        installer + setup wizard (alias of bootstrap.sh)
+└── main.py           AJAP entry point
+```
 
 ## Tests
 
@@ -158,20 +336,47 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt pytest
 .venv/bin/python -m pytest -q
 ```
 
-Tests use fictional people (tests/fixtures/people.json) and never touch
-Messages, Find My, launchd or a visible browser.
+2,981 tests pass on a fresh clone with a blank home folder. Tests use
+fictional people (`tests/fixtures/people.json`) and never touch Messages,
+Find My, launchd or a visible browser. The desktop-UI tests skip when Tk
+isn't available.
 
-## More
+## Roadmap
 
-- docs/ARCHITECTURE.md: how it fits together, and why the `ajap` package is bundled
-- docs/MACOS.md: requirements, macOS-only vs portable features
-- docs/CONFIG.md: settings reference
-- docs/MIGRATION.md: moving to a new Mac (export / import, the .donna format, Mac mini setup)
-- docs/INTEGRATIONS.md: built-in integrations and how to add one
-- SECURITY.md: what Donna can touch, keeping secrets out of git
-- CONTRIBUTING.md: branch / worktree / ship gate / deploy workflow
+- [x] iMessage chat, memory, style learning, notes and reminders
+- [x] Outlook, Google Calendar, Brightspace, weather, places, Find My
+- [x] Background Claude Code tasks with an independent QA + review gate
+- [x] Proactive loop, morning briefing, quiet hours
+- [x] FaceTime Audio calls and reminder escalation
+- [x] Claude budget, free models for bulk text, Codex failover
+- [x] Encrypted export / import to move to a new Mac
+- [x] Setup wizard and one-command installer
+- [ ] Canvas LMS integration (the path is written up in [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md#example-adding-canvas-lms))
+- [ ] Public release
+
+## Contributing
+
+`main` is prod: the checkout Donna runs from stays on `main` and nobody edits
+it directly. Work in a git worktree on a short-lived `fix/…` or `feat/…`
+branch, keep the tests green, and open a PR. Before a change goes live an
+independent QA agent runs it and a read-only reviewer reviews the diff
+(`python -m donna gate record`); `python -m donna deploy` refuses a branch
+without a passed gate, then merges and hot-deploys it. The full workflow is
+in [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/SHIPGATE.md](docs/SHIPGATE.md).
+
+## Security
+
+Donna reads your messages and holds your account tokens. Read
+[SECURITY.md](SECURITY.md) before running her, and never commit `.env` or
+`data/` (both are git-ignored). Sending mail or texts to other people and
+spending money always go through an approval step.
 
 ## License
 
 MIT, see [LICENSE](LICENSE). The optional brightspace-mcp-server engine is
 installed separately, under its own license.
+
+<div align="center">
+<br>
+<sub>Built with the Claude Agent SDK and Claude Code.</sub>
+</div>
