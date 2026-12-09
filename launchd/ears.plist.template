@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- "Donna Ears.app" (donna/ears/main.swift): the microphone helper for
+     FaceTime calls, its own agent so macOS asks for the Microphone for it
+     (docs/CALLS.md). Built and installed by `python -m donna call-setup`
+     or the agents install command with only ears. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>{{LABEL}}</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>{{EARS_BINARY}}</string>
+    <string>--socket</string>
+    <string>{{EARS_SOCKET}}</string>
+  </array>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>ThrottleInterval</key>
+  <integer>5</integer>
+  <key>ProcessType</key>
+  <string>Interactive</string>
+  <key>StandardOutPath</key>
+  <string>{{EARS_LOG}}</string>
+  <key>StandardErrorPath</key>
+  <string>{{EARS_LOG}}</string>
+</dict>
+</plist>
