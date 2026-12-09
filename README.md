@@ -10,15 +10,15 @@
   <img alt="Python 3.11+" src="https://img.shields.io/badge/python-3.11%2B-3776ab?style=flat-square&logo=python&logoColor=white">
   <img alt="Platform: macOS 13+" src="https://img.shields.io/badge/platform-macOS%2013%2B-111111?style=flat-square&logo=apple&logoColor=white">
   <img alt="Built on the Claude Agent SDK" src="https://img.shields.io/badge/built%20on-Claude%20Agent%20SDK-d97757?style=flat-square">
-  <img alt="Status: private preview" src="https://img.shields.io/badge/status-private%20preview-8b5cf6?style=flat-square">
+  <img alt="Status: open source" src="https://img.shields.io/badge/status-open%20source-8b5cf6?style=flat-square">
 </p>
 
-<h3>A chief of staff that lives in your iMessage.</h3>
+<h3>A co-founder that lives in your iMessage.</h3>
 
 <p>
-Donna runs on a Mac that stays on. You text her like a person, and she<br>
-remembers everything, keeps your calendar and inbox moving, does long jobs<br>
-in the background, and texts you first when something needs you.
+Donna runs on a Mac that stays on. She keeps your calendar, inbox and<br>
+deadlines moving, runs a crew of Claude Code agents in the background,<br>
+and texts you first when something needs you.
 </p>
 
 <p>
@@ -36,18 +36,26 @@ in the background, and texts you first when something needs you.
 
 ## Why Donna
 
-Most assistants wait in an app until you open it. Donna is closer to Donna
-Paulsen from *Suits*: she is already in the thread you use all day, she
-knows what you told her last month, and she handles the small stuff before
-you ask. Every incoming text (or burst of texts) is one Claude Agent SDK turn (on your own Claude
-Code login) with your profile, your long-term memory, a texting style
-learned from you, and tools for calendar, mail, school, location and files.
-Anything bigger than a text becomes a background Claude Code task that
-reports back when it's done.
+A lot of people have been obsessing over having a Jarvis that does things
+for you 24/7 without you even asking. I kept trying different tools, and
+none of them did what they claimed. So I built Donna.
 
-She can work for one person or a few, each with their own 1:1 chat, memory
-and workspace. Nothing about any particular person is in the code: who she
-works for is configuration that a setup wizard writes on your machine.
+She lives in the iMessage thread you already use all day, remembers what
+you told her last month, and handles the small stuff before you think of
+it. Every 20 minutes she checks your mail, calendar, school and running
+work, and every few hours she does the prep that's due: reply drafts,
+meeting notes, a review plan before an exam. Anything bigger than a text
+becomes a Claude Code agent that works in the background and reports back
+when it's done. She asks before she spends money or messages anyone other
+than you. The rest she just handles.
+
+Under the hood, every incoming text (or burst of texts) is one Claude
+Agent SDK turn on your own Claude Code login, with your profile, long-term
+memory, a texting style learned from you, and tools for calendar, mail,
+school, location and files. She can work for one person or a few, each
+with their own 1:1 chat, memory and workspace. Nothing about any
+particular person is in the code: who she works for is configuration that
+a setup wizard writes on your machine.
 
 <div align="center">
 <img src="docs/img/conversations.png" alt="Three illustrated iMessage threads with Donna: a morning briefing, a background task that reports back with a PDF, and an important reminder that escalates to a FaceTime call" width="100%">
@@ -61,13 +69,88 @@ works for is configuration that a setup wizard writes on your machine.
 <tr>
 <td width="50%" valign="top">
 
+**🌅 Handles things before you ask**<br>
+A 20-minute loop checks everything. Every few hours (sooner when
+important mail lands) she does the prep that's due: reply drafts for
+important emails, a one-page brief for tomorrow's meetings, a review plan
+for exams in the next week, a checklist for deadlines in 48 hours. At 8:00 she sends a short briefing plus a detailed PDF, and quiet
+hours hold everything that can wait.
+
+</td>
+<td width="50%" valign="top">
+
+**📅 Calendar and mail**<br>
+Outlook / Microsoft 365 (Microsoft Graph) or Google Calendar (OAuth, or a
+read-only ICS link). Reads mail, writes drafts and replies, creates and
+moves events. Sending mail and spending money always wait for your "yes".
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+**🎓 School**<br>
+Brightspace (D2L) through SSO and a headless browser: courses, due dates,
+announcements, grades, syllabi and course files. The loop watches the
+next week's deadlines for you.
+
+</td>
+<td valign="top">
+
+**📞 Calls when it matters**<br>
+Reminders you mark important ring as FaceTime Audio calls, and she keeps
+calling until you pick up or text "got it" (for up to 3 hours by default).
+She also calls when you say "call me" and answers when you call her. Local
+voice (Kokoro) and a small Swift helper for listening.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+**🛠️ A first mate for a crew of agents**<br>
+"Build me…", "research…", "make slides…" each become a Claude Code agent
+in its own folder, up to five at once, and work on an existing repo gets
+its own git worktree (isolation ideas borrowed from the open-source
+Firstmate project). They report progress, ask when blocked and text the
+result with files attached. Stalled tasks get restarted and failed ones
+retried. Donna's own code deploys only after an independent QA agent and
+a reviewer pass it (an emergency skip exists, and its reason goes into the
+PR); tasks on other repos are told to use the same gate.
+
+</td>
+<td valign="top">
+
+**🔁 Learns from what you send her**<br>
+Finds you send her (or she spots in her feed) land in an insights file
+for the project they help, and the next agent working on that project
+reads it first. Once a day an agent tests the queued finds and builds what
+holds up. An idea for a new ability of her own becomes a self-upgrade task
+on her code, shipped through the same QA and review gate.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+**📲 Send her reels**<br>
+Give her her own (private) Instagram account and DM her reels, posts and
+ideas. She watches them (two still frames plus a local transcript), files
+each find under the project it helps and answers in the DM with the same
+brain and tools as on iMessage. Off by default.
+
+</td>
+<td valign="top">
+
 **💬 Texts like a person**<br>
 Reads your 1:1 iMessage chat (`chat.db`) and replies through Messages, from
 her own Apple ID. Batches bursts of texts into one turn and learns how you
 write (length, emoji, punctuation, slang) to match it.
 
 </td>
-<td width="50%" valign="top">
+</tr>
+<tr>
+<td valign="top">
 
 **🧠 Remembers everything**<br>
 Long-term memory in SQLite plus Markdown notes, reminders and a per-person
@@ -75,57 +158,11 @@ Long-term memory in SQLite plus Markdown notes, reminders and a per-person
 was said into durable memory: facts merged, outdated ones replaced.
 
 </td>
-</tr>
-<tr>
-<td valign="top">
-
-**📅 Calendar and mail**<br>
-Outlook / Microsoft 365 (Microsoft Graph) or Google Calendar (OAuth, or a
-read-only ICS link). Reads, drafts, creates and moves events. Sending mail and spending money
-always wait for your "yes".
-
-</td>
-<td valign="top">
-
-**🛠️ Background tasks**<br>
-"Build me…", "research…", "make slides…" become Claude Code sessions, each in
-its own folder. They report progress, ask when blocked and text the result
-with files attached. Code changes go through an independent QA + review gate.
-
-</td>
-</tr>
-<tr>
-<td valign="top">
-
-**🌅 Proactive loop and morning briefing**<br>
-A 20-minute loop checks everything and preps what it can. At 8:00 she sends
-a short briefing plus a detailed PDF, and quiet hours hold everything that
-can wait.
-
-</td>
-<td valign="top">
-
-**📞 FaceTime Audio calls**<br>
-She answers calls, calls you, and escalates important reminders: she keeps
-calling until you pick up or text "got it" (for up to 3 hours by
-default). Local voice (Kokoro) and a small
-Swift helper for listening.
-
-</td>
-</tr>
-<tr>
 <td valign="top">
 
 **📍 Live local info**<br>
 Weather (National Weather Service, Open-Meteo), places, opening hours and
 directions (Google Maps), and Apple Find My for "near me".
-
-</td>
-<td valign="top">
-
-**🎓 School**<br>
-Brightspace (D2L) courses, due dates, announcements and grades through SSO
-and a headless browser.
 
 </td>
 </tr>
@@ -148,8 +185,8 @@ credentials) goes into one encrypted `.donna` file you import on a new Mac.
 </tr>
 </table>
 
-Optional extras: Instagram DMs as a third channel (off by default) and
-**AJAP**, a bundled job-application helper ([docs/AJAP.md](docs/AJAP.md)).
+Optional extra: **AJAP**, a bundled job-application helper
+([docs/AJAP.md](docs/AJAP.md)).
 
 <details>
 <summary><b>Which features need macOS?</b></summary>
@@ -351,8 +388,9 @@ isn't available.
 - [x] Claude budget, free models for bulk text, Codex failover
 - [x] Encrypted export / import to move to a new Mac
 - [x] Setup wizard and one-command installer
+- [x] Public release
+- [ ] Run background work on other machines on your tailnet
 - [ ] Canvas LMS integration (the path is written up in [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md#example-adding-canvas-lms))
-- [ ] Public release
 
 ## Contributing
 
